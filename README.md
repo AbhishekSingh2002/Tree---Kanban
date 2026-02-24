@@ -4,7 +4,8 @@ A complete frontend implementation of two interactive components built with Reac
 
 ## 🚀 Live Demo
 
-**🌐 Deployed Application:** https://abhisheksingh2002.github.io/Tree---Kanban
+**🌐 Primary Deployment (Vercel):** https://tree-kanban.vercel.app/
+**🌐 GitHub Pages:** https://abhisheksingh2002.github.io/Tree---Kanban
 
 ## 📂 Project Directory Structure
 
@@ -160,28 +161,34 @@ npm run build
 npm run deploy
 ```
 
-## � Deployment
+## 🚀 Deployment
 
-The project is configured for easy deployment to multiple platforms:
+The project is deployed to multiple platforms:
 
-### GitHub Pages (Current)
+### Vercel (Primary)
+- **Live URL:** https://tree-kanban.vercel.app/
+- **Benefits:** Fast CDN, automatic deployments, global edge network
+- **Setup:** Connected to GitHub repository for automatic deployments
+
+### GitHub Pages (Backup)
 - **Live URL:** https://abhisheksingh2002.github.io/Tree---Kanban
 - **Command:** `npm run deploy`
 - **Automatic:** Builds and deploys to gh-pages branch
 
-### Alternative Platforms
+### Other Deployment Options
 ```bash
-# Vercel (Recommended)
-npm i -g vercel
-vercel --prod
-
 # Netlify
 npm i -g netlify-cli
 npm run build
 netlify deploy --prod --dir=dist
+
+# Surge.sh
+npm install -g surge
+npm run build
+surge dist
 ```
 
-## �📦 Dependencies
+## �� Dependencies
 
 - **React 18.3.1** — UI library
 - **TypeScript 5.5.3** — Type safety
