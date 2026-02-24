@@ -1,35 +1,40 @@
-# Frontend Developer Test - React + TypeScript
+# 🌳 Tree View & 📋 Kanban Board - React + TypeScript
+
+A complete frontend implementation of two interactive components built with React, TypeScript, and Vite.
+
+## 🚀 Live Demo
+
+**🌐 Deployed Application:** https://abhisheksingh2002.github.io/Tree---Kanban
 
 ## 📂 Project Directory Structure
 
 ```
-frontend-test/
+Tree-&-Kanban/
 ├── public/
 │   └── index.html
 ├── src/
 │   ├── types/                          # TypeScript type definitions
-│   │   ├── tree.ts                     # TreeNode interface
-│   │   └── kanban.ts                   # KanbanCard, KanbanColumn interfaces
+│   │   └── index.ts                    # TreeNode, KanbanCard, KanbanColumn interfaces
 │   │
 │   ├── data/                           # Mock data & simulated APIs
-│   │   ├── treeData.ts                 # Initial tree + fetchChildren() lazy loader
-│   │   └── kanbanData.ts              # Initial columns + cards
+│   │   └── mockData.ts                 # Initial tree + kanban data + lazy loading
 │   │
 │   ├── components/
-│   │   ├── TreeView/                   # Question 1: Tree View Component
+│   │   ├── TreeView/                   # Tree View Component
 │   │   │   ├── TreeView.tsx            # Main <TreeView /> component (state management)
-│   │   │   └── TreeNodeItem.tsx        # Recursive <TreeNodeItem /> (UI + interactions)
+│   │   │   └── TreeNodeComponent.tsx   # Recursive <TreeNodeComponent /> (UI + interactions)
 │   │   │
-│   │   └── KanbanBoard/               # Question 2: Kanban Board Component
+│   │   └── KanbanBoard/               # Kanban Board Component
 │   │       ├── KanbanBoard.tsx         # Main <KanbanBoard /> component (Board level)
-│   │       ├── KanbanColumn.tsx        # <KanbanColumn /> component (Column level)
-│   │       └── KanbanCardItem.tsx      # <KanbanCardItem /> component (Card level)
+│   │       ├── Column.tsx              # <Column /> component (Column level)
+│   │       └── Card.tsx                # <Card /> component (Card level)
 │   │
 │   ├── App.tsx                         # Root app with tab navigation
 │   └── main.tsx                        # Entry point
 │
 ├── package.json
 ├── tsconfig.json
+├── vite.config.ts
 └── README.md
 ```
 
@@ -51,21 +56,23 @@ frontend-test/
 
 ```typescript
 interface TreeNode {
-  id: string;        // Unique identifier
-  label: string;     // Display name
-  level: number;     // Depth level (determines color: A=blue, B=green, C=light green, D=yellow)
-  children?: TreeNode[];
-  isLoaded: boolean; // Whether children have been fetched (lazy loading)
-  isExpanded: boolean; // Current expand/collapse state
+  id: string;           // Unique identifier
+  name: string;         // Display name
+  level: "A" | "B" | "C" | "D";  // Node depth level indicator
+  children: TreeNode[]; // Child nodes array
+  isExpanded: boolean;  // Whether node is expanded
+  isLoaded: boolean;    // Whether children have been fetched (lazy loading)
+  isLoading: boolean;   // Whether children are being fetched
 }
 ```
 
 ### Key Design Decisions
 
-1. **Recursive rendering**: `TreeNodeItem` renders itself for each child, creating the tree structure naturally
+1. **Recursive rendering**: `TreeNodeComponent` renders itself for each child, creating the tree structure naturally
 2. **Immutable state updates**: All tree modifications use pure functions (`updateNode`, `removeNode`, `findNode`) that return new tree arrays
-3. **Lazy loading simulation**: `fetchChildren()` returns a Promise with a random delay (500-1000ms), mimicking a real API
+3. **Lazy loading simulation**: `fetchChildNodes()` returns a Promise with an 800ms delay, mimicking a real API call
 4. **Circular reference prevention**: Before drag-drop, `isDescendant()` checks if target is inside the dragged node's subtree
+5. **Level-based coloring**: A=blue, B=green, C=green, D=amber for visual hierarchy
 
 ---
 
@@ -86,12 +93,12 @@ interface TreeNode {
 
 ```
 <KanbanBoard />           ← State management, drag-drop coordination
-  ├── <KanbanColumn />    ← Column UI, add card, drop zone
-  │     ├── <KanbanCardItem />  ← Card UI, edit, delete, drag source
-  │     ├── <KanbanCardItem />
+  ├── <Column />          ← Column UI, add card, drop zone
+  │     ├── <Card />      ← Card UI, edit, delete, drag source
+  │     ├── <Card />
   │     └── ...
-  ├── <KanbanColumn />
-  └── <KanbanColumn />
+  ├── <Column />
+  └── <Column />
 ```
 
 ### Data Model
@@ -148,12 +155,37 @@ npm run dev
 
 # Build for production
 npm run build
+
+# Deploy to GitHub Pages
+npm run deploy
 ```
 
-## 📦 Dependencies
+## � Deployment
 
-- **React 18** — UI library
-- **TypeScript** — Type safety
-- **Vite** — Build tool (fast dev server)
+The project is configured for easy deployment to multiple platforms:
+
+### GitHub Pages (Current)
+- **Live URL:** https://abhisheksingh2002.github.io/Tree---Kanban
+- **Command:** `npm run deploy`
+- **Automatic:** Builds and deploys to gh-pages branch
+
+### Alternative Platforms
+```bash
+# Vercel (Recommended)
+npm i -g vercel
+vercel --prod
+
+# Netlify
+npm i -g netlify-cli
+npm run build
+netlify deploy --prod --dir=dist
+```
+
+## �📦 Dependencies
+
+- **React 18.3.1** — UI library
+- **TypeScript 5.5.3** — Type safety
+- **Vite 5.3.4** — Build tool (fast dev server)
+- **gh-pages 6.3.0** — GitHub Pages deployment
 - No external drag-and-drop library (uses HTML5 DnD API)
 - No external state management library (uses React hooks)
